@@ -1,5 +1,20 @@
+import yaml
+import torch
+
+
 def main():
-    print("Hello from k2-ml-framworks!")
+    with open("params.yaml", "r", encoding="utf-8") as f:
+        params = yaml.safe_load(f)
+
+    train_cfg = params["train"]
+    print("Loaded params:")
+    print(train_cfg)
+
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    print("Training will run on device:", device)
+
+    if device == "cuda":
+        print("Gpu:", torch.cuda.get_device_name(0))
 
 
 if __name__ == "__main__":
