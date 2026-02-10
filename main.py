@@ -1,6 +1,7 @@
 import yaml
 import torch
 from src.datasets import get_dataloaders
+from src.model import SimpleNN
 
 
 def main():
@@ -22,6 +23,9 @@ def main():
     # Sanity check
     x, y = next(iter(train_loader))
     print("One batch shape:", x.shape, y.shape)
+
+    model = SimpleNN(train_cfg["hidden_size"]).to(device)
+    print("Model created and moved to device")
 
 
 if __name__ == "__main__":
