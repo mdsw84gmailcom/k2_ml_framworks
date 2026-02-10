@@ -2,6 +2,9 @@ import yaml
 import torch
 from src.datasets import get_dataloaders
 from src.model import SimpleNN
+import torch.nn as nn
+import torch.optim as optim
+from src.train import train_one_epoch
 
 
 def main():
@@ -26,6 +29,12 @@ def main():
 
     model = SimpleNN(train_cfg["hidden_size"]).to(device)
     print("Model created and moved to device")
+
+    optimizer = optim.Adam(model.parameters(), lr=train_cfg["learning_rate"])
+    loss_fn = nn.CrossEntropyLoss()
+
+    loss = train_one_epoch(model, train_loader, optimizer, loss_fn, device)
+    print(f"Train loss (1 epoch):{loss:.4f}")
 
 
 if __name__ == "__main__":
