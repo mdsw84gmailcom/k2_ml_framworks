@@ -5,6 +5,7 @@ from src.model import SimpleNN
 import torch.nn as nn
 import torch.optim as optim
 from src.train import train_one_epoch
+from src.evaluate import evaluate
 
 
 def main():
@@ -35,6 +36,9 @@ def main():
 
     loss = train_one_epoch(model, train_loader, optimizer, loss_fn, device)
     print(f"Train loss (1 epoch):{loss:.4f}")
+
+    acc = evaluate(model, test_loader, device)
+    print(f"Test accuracy: {acc:.4f}")
 
 
 if __name__ == "__main__":
