@@ -34,11 +34,11 @@ def main():
     optimizer = optim.Adam(model.parameters(), lr=train_cfg["learning_rate"])
     loss_fn = nn.CrossEntropyLoss()
 
-    loss = train_one_epoch(model, train_loader, optimizer, loss_fn, device)
-    print(f"Train loss (1 epoch):{loss:.4f}")
-
-    acc = evaluate(model, test_loader, device)
-    print(f"Test accuracy: {acc:.4f}")
+    epochs = train_cfg["epochs"]
+    for epoch in range(1, epochs + 1):
+        loss = train_one_epoch(model, train_loader, optimizer, loss_fn, device)
+        acc = evaluate(model, test_loader, device)
+        print(f"Epoch {epoch}/{epochs} - train_loss: {loss:.4f} - test_acc: {acc:.4f}")
 
 
 if __name__ == "__main__":
