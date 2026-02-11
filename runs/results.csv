@@ -1,0 +1,2 @@
+timestamp,epochs,batch_size,learning_rate,hidden_size,final_train_loss,final_test_acc,device
+2026-02-11T12:59:24,3,64,0.001,128,0.1054,0.9705,cuda
