@@ -33,6 +33,9 @@ The project uses the MNIST dataset (handwritten digit classification).
 The dataset is downloaded automatically through torchvision and tracked using DVC to demonstrate data versioning practices.
 DVC was initialized in this repository and the dataset directory is tracked without storing raw data in Git.
 
+The project initally used MNIST.
+It has now been updated to CIFAR-10 (32x32 RGB images normalized using standard CIFAR-10 statistics).
+
 
 ## Running the Training Pipeline
 Run the full pipeline (data loading -> training -> evaluation):
