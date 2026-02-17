@@ -30,8 +30,14 @@ def main():
     x, y = next(iter(train_loader))
     print("One batch shape:", x.shape, y.shape)
 
-    model = SimpleNN(train_cfg["hidden_size"]).to(device)
-    print("Model created and moved to device")
+    model_type = train_cfg.get("model_type", "simple")
+
+    if model_type == "simple":
+        model = SimpleNN(train_cfg["hidden_size"]).to(device)
+    else:
+        raise ValueError(f"Unknown model_type: {model_type}")
+
+    print(f"Model created ({model_type}) and moved to device")
 
     optimizer = optim.Adam(model.parameters(), lr=train_cfg["learning_rate"])
     loss_fn = nn.CrossEntropyLoss()
