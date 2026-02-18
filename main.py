@@ -1,7 +1,7 @@
 import yaml
 import torch
 from src.datasets import get_dataloaders
-from src.model import SimpleNN
+from src.model import SimpleNN, TinyCnn
 import torch.nn as nn
 import torch.optim as optim
 from src.train import train_one_epoch
@@ -34,6 +34,8 @@ def main():
 
     if model_type == "simple":
         model = SimpleNN(train_cfg["hidden_size"]).to(device)
+    elif model_type == "cnn":
+        model = TinyCnn().to(device)
     else:
         raise ValueError(f"Unknown model_type: {model_type}")
 
