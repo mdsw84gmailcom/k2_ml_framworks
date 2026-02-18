@@ -1,7 +1,7 @@
 import yaml
 import torch
 from src.datasets import get_dataloaders
-from src.model import SimpleNN, TinyCnn
+from src.model import SimpleNN, TinyCNN
 import torch.nn as nn
 import torch.optim as optim
 from src.train import train_one_epoch
@@ -25,17 +25,12 @@ def main():
         print("Gpu:", torch.cuda.get_device_name(0))
 
     train_loader, test_loader = get_dataloaders(train_cfg["batch_size"])
-
-    # Sanity check
-    x, y = next(iter(train_loader))
-    print("One batch shape:", x.shape, y.shape)
-
     model_type = train_cfg.get("model_type", "simple")
 
     if model_type == "simple":
         model = SimpleNN(train_cfg["hidden_size"]).to(device)
     elif model_type == "cnn":
-        model = TinyCnn().to(device)
+        model = TinyCNN().to(device)
     else:
         raise ValueError(f"Unknown model_type: {model_type}")
 

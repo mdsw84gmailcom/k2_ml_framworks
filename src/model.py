@@ -26,7 +26,7 @@ class SimpleNN(nn.Module):
 # ========================================
 
 
-class TinyCnn(nn.Module):
+class TinyCNN(nn.Module):
     def __init__(self):
         super().__init__()
 
