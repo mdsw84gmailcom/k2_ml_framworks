@@ -29,9 +29,8 @@ uv sync
 ```
 
 ## Dataset 
-The project uses the MNIST dataset (handwritten digit classification).
-The dataset is downloaded automatically through torchvision and tracked using DVC to demonstrate data versioning practices.
-DVC was initialized in this repository and the dataset directory is tracked without storing raw data in Git.
+The project uses the CIFAR-10 dataset (image classification).
+The dataset is downloaded via torchvision and tracked with DVC (raw data is not in Git)
 
 The project initally used MNIST.
 It has now been updated to CIFAR-10 (32x32 RGB images normalized using standard CIFAR-10 statistics).
@@ -53,12 +52,9 @@ The script will:
 
 ## Model
 A simple fully connected neural network is used:
-- Input 28x28 grayscale images
-- Hidden layer: configurable size (hidden_size)
-- Output: 10 classes (digits 0-9)
-
-* Baseline: SimpleNN (MLP) on CIFAR-10
-* Final: TinyCnn (2conv blocks) to capture spatial patterns, chosen to keep training fast and reproducible. 
+- Input 32x32 RGB
+- Baseline: SimpleNN (MLP) on CIFAR-10
+- Final: TinyCnn (2conv blocks) to capture spatial patterns, chosen to keep training fast and reproducible. 
 
 ## Experiments Configuration
 Experiments are controlled through params.yaml.
@@ -73,16 +69,20 @@ train:
 
 
 ## Experiment Reults
-| Experiment | Epochs | Batch Size | Learning Rate | Hidden Size | Final Train Loss | Final Test Accuracy |
-|-----------|--------|------------|---------------|-------------|------------------|---------------------|
-| Exp 1 | 3 | 64 | 0.001 | 128 | 0.1054 | 0.9705 |
-| Exp 2 | 3 | 64 | 0.0005 | 256 | 0.1257 | 0.9653 |
-| Exp 3 | 5 | 128 | 0.0005 | 256 | 0.1029 | 0.9684 |
+## Experiment Results (CIFAR-10)
+
+| Exp | Model    | Augmentation | Epochs | Batch | LR     | Hidden | Final Test Acc |
+|-----|----------|--------------|--------|-------|--------|--------|----------------|
+| 1   | SimpleNN | No           | 5      | 128   | 0.0005 | 256    | ~0.52          |
+| 2   | TinyCNN  | No           | 10     | 128   | 0.0005 | -      | ~0.73          |
+| 3   | TinyCNN  | Crop+Flip    | 20     | 128   | 0.0005 | -      | 0.7467         |
+
 
 All experiments were run on GPU (CUDA)
 
 Observation:
-Reducing the learning rate and increasing model size improved stability. More epochs (Exp 3) produced the best balance between training loss and accuracy. 
+TinyCnn clearly outperforms the MLP baseline on CIFAR-10. 
+Data augmentation improves generalization when training longer.
 
 ## Reproducibility
 This project ensures reproducibility by:
