@@ -57,6 +57,8 @@ A simple fully connected neural network is used:
 - Hidden layer: configurable size (hidden_size)
 - Output: 10 classes (digits 0-9)
 
+* Baseline: SimpleNN (MLP) on CIFAR-10
+* Final: TinyCnn (2conv blocks) to capture spatial patterns, chosen to keep training fast and reproducible. 
 
 ## Experiments Configuration
 Experiments are controlled through params.yaml.
